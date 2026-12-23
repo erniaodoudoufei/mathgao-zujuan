@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>相似题面板回归</title>
+<link rel="stylesheet" href="../extension/content.css">
+<link rel="stylesheet" href="../extension/similarity.css">
+<style>
+  body { margin: 0; font: 14px Arial, sans-serif; }
+  .ife-modal { position: absolute; top: -40px; width: 800px; max-width: 80%; }
+  .ife-modal__cnt { min-height: 700px; }
+  .tabs { height: 22px; }
+  .tab-box { padding: 14px; }
+  .quesroot { background: white; min-height: 120px; padding: 16px; }
+</style>
+<pre id="result">运行中…</pre>
+<div class="ife-wrapper tk-dialog-iframe">
+  <div class="ife-modal">
+    <div class="ife-modal__title"><span class="title-txt">相似题</span><a class="close-btn" href="#close" title="关闭"></a></div>
+    <div class="ife-modal__cnt">
+      <div class="pop-similar-ques tk-tabs">
+        <nav class="tabs"><a class="tab selected" href="#question">题目相似</a><a class="tab" href="#knowledge">知识点相似</a></nav>
+        <div class="tab-box similar_question"></div>
+        <div class="tab-box similar_knowledge" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="storage-mock.js"></script>
+<script src="../extension/settings.js"></script>
+<script src="similarity-tests.js"></script>
+<script src="../extension/similarity.js"></script>
+<script src="../extension/answers.js"></script>
+<script src="../extension/content.js"></script>
+</html>

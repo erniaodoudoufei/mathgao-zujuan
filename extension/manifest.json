@@ -1,12 +1,30 @@
 {
   "manifest_version": 3,
   "name": "MathGao 组卷题面美化",
-  "version": "1.1.0",
-  "description": "清爽题面、公式等比缩放与单题展示，方便截图到 OneNote。",
+  "version": "1.7.3",
+  "description": "美化组卷网和菁优网数学题面，方便截图到 OneNote。",
   "permissions": ["storage"],
+  "background": { "service_worker": "classroom-worker.js" },
   "action": { "default_popup": "popup.html", "default_title": "组卷题面美化" },
   "content_scripts": [{
+    "matches": ["https://zujuan.xkw.com/2q*.html*"],
+    "js": ["classroom-model.js", "classroom-start.js"],
+    "css": ["classroom-start.css"],
+    "run_at": "document_start"
+  }, {
     "matches": ["https://zujuan.xkw.com/*"],
+    "exclude_matches": ["https://zujuan.xkw.com/dialog/similarity*"],
+    "js": ["settings.js", "answers.js", "classroom-model.js", "classroom-preview.js", "classroom.js", "content.js"],
+    "css": ["content.css", "zujuan-controls.css"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://zujuan.xkw.com/dialog/similarity*"],
+    "all_frames": true,
+    "js": ["settings.js", "classroom-model.js", "similarity.js", "answers.js", "classroom-preview.js", "classroom.js", "content.js"],
+    "css": ["content.css", "similarity.css"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://www.jyeoo.com/math/ques/search*"],
     "js": ["settings.js", "content.js"],
     "css": ["content.css"],
     "run_at": "document_idle"

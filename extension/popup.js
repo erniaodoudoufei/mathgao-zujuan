@@ -1,6 +1,25 @@
 (() => {
   const api = MathGaoSettings;
   const status = document.getElementById('status');
+  const queue = document.getElementById('openClassroomQueue');
+
+  async function askPage(type) {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    return tab?.id !== undefined && await chrome.tabs.sendMessage(tab.id, { type }, { frameId: 0 }) === true;
+  }
+
+  askPage('classroom:queueAvailable').then(available => { queue.hidden = !available; }).catch(() => {});
+  queue.addEventListener('click', async () => {
+    queue.disabled = true;
+    try {
+      if (!await askPage('classroom:openQueue')) throw new Error();
+      window.close();
+    } catch {
+      status.textContent = '题单暂时无法打开，请刷新组卷网页面后重试。';
+      queue.disabled = false;
+    }
+  });
+
   for (const [key, choices] of Object.entries({font:api.fonts, background:api.backgrounds, ink:api.inks})) {
     const select = document.getElementById(key);
     for (const [value, preset] of Object.entries(choices)) select.add(new Option(preset.label, value));

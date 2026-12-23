@@ -10,6 +10,8 @@ def main():
     extension = root / "extension"
     manifest = json.loads((extension / "manifest.json").read_text(encoding="utf-8"))
     required = [manifest["action"]["default_popup"]]
+    if "background" in manifest:
+        required.append(manifest["background"]["service_worker"])
     for script in manifest["content_scripts"]:
         required.extend(script.get("js", []))
         required.extend(script.get("css", []))

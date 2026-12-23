@@ -1,0 +1,39 @@
+/* Only the floating AI ad and the three original sidebar shortcuts. */
+.ai-entry.fixed:has(> .entry-link.xyio-ai_enter):has(> .close-btn[title="关闭"]),
+.fixed-nav .help-nav > .item:is([title="客服"], [title="反馈"], [title="公众号"]) {
+  display: none !important;
+}
+
+.fixed-nav .help-nav > .mgq-side-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #56616f;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.fixed-nav .help-nav > .mgq-side-action:hover { background: #eef4fa; color: #2369d1; }
+.fixed-nav .help-nav > .mgq-side-action:focus-visible { outline: 2px solid #508fc5; outline-offset: -2px; }
+.fixed-nav .help-nav > .mgq-side-action:disabled { cursor: default; opacity: .55; }
+.fixed-nav .help-nav > .mgq-side-action > span { font-size: 18px; line-height: 1; }
+
+.fixed-nav .fn-box > .wrapper:has(> .help-nav > .mgq-side-action) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.fixed-nav .fn-box > .wrapper:has(> .help-nav > .mgq-side-action) > .help-nav { margin-top: 0; }
+.fixed-nav .fn-box > .wrapper:has(> .help-nav > .mgq-side-action) > .basket-nav { margin-block: 0; order: 1; }

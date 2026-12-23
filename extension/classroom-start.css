@@ -1,0 +1,11 @@
+/* Preserve the site's layout and image dimensions for the classroom preview. */
+html[data-mgq-classroom] {
+  background: #f6f8fa !important;
+}
+html[data-mgq-classroom] body {
+  background: transparent !important;
+}
+html[data-mgq-classroom] body > :not([data-mgq-preview], [data-mgq-classroom-list]) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

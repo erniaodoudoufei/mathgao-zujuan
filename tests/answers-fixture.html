@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>组卷网解析回归</title>
+<link rel="stylesheet" href="../extension/content.css">
+<style>
+  body { margin: 20px; }
+  .item, .answer-txt { font: 14px/1.4 Arial, sans-serif; }
+  .item > img { width: 100px; }
+</style>
+<pre id="result">运行中…</pre>
+<div class="quesroot" id="question-list">
+  <div class="quesdiv" id="quesdiv111">
+    <div class="exam-item__cnt">1. 含图解析的题干</div>
+    <div class="exam-item__opt" hidden><div class="item answer"></div><div class="item knowlegde">知识点一</div></div>
+  </div>
+  <div class="quesdiv" id="quesdiv222">
+    <div class="exam-item__cnt">2. 受限题干</div>
+    <div class="exam-item__opt" hidden><div class="item answer"></div></div>
+  </div>
+  <div class="quesdiv" id="quesdiv333">
+    <div class="exam-item__cnt">3. 加载失败的题干</div>
+    <div class="exam-item__opt" hidden><div class="item answer"></div></div>
+  </div>
+</div>
+<main class="test-detail-page">
+  <section class="left-box">
+    <section class="quest-content"><div class="quest-cnt">详情页的题干</div></section>
+    <section class="answer-box">
+      <div class="knowledges">知识点一</div>
+      <div class="answer-txt"><div class="answer">答案：D</div><div class="analysis">详解：<img src="../Upload/formula/test.svg" alt="公式">成立。</div></div>
+      <div class="copyright-msg">原站版权提示</div>
+    </section>
+  </section>
+</main>
+<main class="page ques-detail-page">
+  <article class="left-box">
+    <div class="ques-detail-wrapper">
+      <section class="quest-content">
+        <div class="quesroot tk-quest-item">
+          <div class="ques-additional">原站题目来源</div>
+          <div class="wrapper quesdiv"><div class="exam-item__cnt">12. 新详情页题干<img src="diagram.svg" alt="题图"></div></div>
+        </div>
+      </section>
+      <section class="answer-box">
+        <h3 class="title-bar">答案解析</h3>
+        <div class="exam-item__opt"><img src="diagram.svg" alt="新版解析图"></div>
+        <div class="explain-prompt">原站解析说明</div>
+      </section>
+    </div>
+  </article>
+</main>
+<script src="storage-mock.js"></script>
+<script src="../extension/settings.js"></script>
+<script src="answers-tests.js"></script>
+<script src="../extension/answers.js"></script>
+<script src="../extension/content.js"></script>
+</html>
